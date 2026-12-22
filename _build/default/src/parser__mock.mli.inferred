@@ -1,0 +1,7 @@
+type token = PLUS | MUL | MINUS | INT of int | EOF | DIV
+val menhir_begin_marker : int
+val xv_term : Ast.expr
+val xv_main : Ast.expr
+val xv_factor : Ast.expr
+val xv_arith : Ast.expr
+val menhir_end_marker : int

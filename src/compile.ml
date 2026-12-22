@@ -10,3 +10,6 @@ let ket_of_int n =
       aux (i - 1) (v :: acc)
   in
   aux (size - 1) []
+
+let compile _expr = failwith "to be added"
+let string_of_compiled _expr = failwith "to be added"

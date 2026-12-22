@@ -49,4 +49,7 @@ let rec eval = function
       binop Quo ra rb
 
 
-let string_of_res = match 
+let string_of_res r = string_of_int r.value
+
+
+let invert _expr = failwith "not implemented"

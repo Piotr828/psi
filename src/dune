@@ -1,8 +1,6 @@
 (executable
  (name main)
- (public_name revcalc)
  (modules ast lexer parser interp compile main))
-
 (menhir
  (modules parser))
 

@@ -18,9 +18,9 @@ let parse_string (s : string) : expr =
            (pos.Lexing.pos_cnum - pos.Lexing.pos_bol));
       exit 1
 
-let read_input () : string =
+let read_input () : mode * bool * string =
   let args = Array.to_list Sys.argv |> List.tl in
-  let rec go mode_acc expr_acc = function
+  let rec go mode_acc rev_acc expr_acc = function
     | [] ->
         let src =
           match List.rev expr_acc with
@@ -35,21 +35,22 @@ let read_input () : string =
               Buffer.contents buf
           | xs -> String.concat " " xs
         in
-        (mode_acc, src)
-    | ("-c" | "--compile") :: rest -> go Compile expr_acc rest
-    | ("-i" | "--interp") :: rest -> go Interp expr_acc rest
-    | "-e" :: expr_s :: rest -> go mode_acc (expr_s :: expr_acc) rest
-    | arg :: rest -> go mode_acc (arg :: expr_acc) rest
+        (mode_acc, rev_acc, src)
+    | ("-c" | "--compile") :: rest -> go Compile rev_acc expr_acc rest
+    | ("-r" | "--reverse") :: rest -> go mode_acc true expr_acc rest
+    | "-e" :: expr_s :: rest -> go mode_acc rev_acc (expr_s :: expr_acc) rest
+    | arg :: rest -> go mode_acc rev_acc (arg :: expr_acc) rest
   in
-  go Interp [] args
+  go Interp false [] args
 
 let () =
-  let mode, raw_input = read_input () in
+  let mode, reverse, raw_input = read_input () in
   let input = String.trim raw_input in
   if input = "" then (
-    prerr_endline "Usage: revcalc [-i|--interp | -c|--compile] [-e \"expr\" | expr]";
+    prerr_endline "Usage: psi [-c|--compile] [-r|--reverse] [-e \"expr\" | expr]";
     exit 1);
   let ast = parse_string input in
+  let ast = if reverse then Interp.invert ast else ast in
   match mode with
   | Interp ->
       let res = Interp.eval ast in
