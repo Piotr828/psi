@@ -1,0 +1,28 @@
+def bump(v: 8) {
+  v += 1;
+}
+
+def main(a: 8, b: 8) {
+  let acc: 8 = (a + b) * 2 - (b / 2) + (a % 3);
+  let flag: 1 = 0;
+
+  if ((a == b) == 0) {
+    acc += (a - b);
+  } else {
+    acc -= 1;
+  }
+
+  flag := (a != b);
+  flag := (a < b);
+  flag := (a > b);
+  flag := (a <= b);
+  flag := (a >= b);
+
+  bump(acc);
+  swap(a, b);
+
+  while (a > 0, 10) {
+    acc += 1;
+    a -= 1;
+  }
+}

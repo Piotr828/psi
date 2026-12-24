@@ -1,0 +1,16 @@
+def main(x: 8, y: 5) {
+  let acc: 6 = 1;
+  let i: 8 = 0;
+
+  while (i < x, 255) {
+    if (acc >= 16) {
+      acc -= 16;
+      acc += 1;
+    } else {
+      acc += 0;
+    }
+    i += 1;
+  }
+
+  y ^= acc;
+}

@@ -1,0 +1,9 @@
+def main(n: 20) {
+  let a: 20 = 0;
+  let b: 20 = 1;
+  while (n > 1, 20) {
+    a += b;
+    swap(a, b);
+    n -= 1;
+  }
+}

@@ -1,0 +1,4 @@
+def main(n: 16) {
+  let odp: 2 
+  let odp: 1 = n > 3;
+}

@@ -1,7 +1,67 @@
-type token = PLUS | MUL | MINUS | INT of int | EOF | DIV
+type token =
+    WHILE
+  | SWAP
+  | SEMI
+  | RPAREN
+  | RBRACKET
+  | RBRACE
+  | PLUSEQ
+  | PLUS
+  | OR
+  | NOT
+  | NEQ
+  | MUL
+  | MOD
+  | MINUSEQ
+  | MINUS
+  | LT
+  | LPAREN
+  | LET
+  | LEQ
+  | LBRACKET
+  | LBRACE
+  | INT of int
+  | IF
+  | IDENT of string
+  | HASH
+  | GT
+  | GEQ
+  | EQEQ
+  | EQ
+  | EOF
+  | ELSE
+  | DIV
+  | DEF
+  | COMMA
+  | COLONEQ
+  | COLON
+  | CARETEQ
+  | CARET
+  | AND
 val menhir_begin_marker : int
 val xv_term : Ast.expr
-val xv_main : Ast.expr
+val xv_stmt_list : Ast.stmt
+val xv_stmt : Ast.stmt
+val xv_separated_nonempty_list_COMMA_param_ : Ast.param list
+val xv_separated_nonempty_list_COMMA_expr_ : Ast.expr list
+val xv_separated_nonempty_list_COMMA_IDENT_ : string list
+val xv_separated_list_COMMA_param_ : Ast.param list
+val xv_separated_list_COMMA_expr_ : Ast.expr list
+val xv_separated_list_COMMA_IDENT_ : string list
+val xv_param : Ast.param
+val xv_nonempty_list_fn_def_ : Ast.program
+val xv_main : Ast.program
+val xv_lval : Ast.lval
+val xv_loption_separated_nonempty_list_COMMA_param__ : Ast.param list
+val xv_loption_separated_nonempty_list_COMMA_expr__ : Ast.expr list
+val xv_loption_separated_nonempty_list_COMMA_IDENT__ : string list
+val xv_fn_def : Ast.fn_def
 val xv_factor : Ast.expr
+val xv_expr_and : Ast.expr
+val xv_expr : Ast.expr
+val xv_cmp : Ast.expr
+val xv_bool_expr : Ast.expr
+val xv_bool_atom : Ast.expr
+val xv_bool_and : Ast.expr
 val xv_arith : Ast.expr
 val menhir_end_marker : int

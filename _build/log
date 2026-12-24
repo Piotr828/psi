@@ -1,9 +1,9 @@
-# dune build
+# dune exec ./src/main.exe -- -c -e 'def main(x:8, y:8) { x += y; }'
 # OCAMLPARAM: unset
 # Shared cache: enabled-except-user-rules
-# Shared cache location: /home/piotr/.cache/dune/db
-# Workspace root: /home/piotr/Desktop/psi
-# Auto-detected concurrency: 16
+# Shared cache location: /Users/piotrwdowiak/.cache/dune/db
+# Workspace root: /Users/piotrwdowiak/Studia/Funkcyjne/Projekt/psi
+# Auto-detected concurrency: 8
 # Dune context:
 #  { name = "default"
 #  ; kind = "default"
@@ -13,8 +13,4 @@
 #  ; build_dir = In_build_dir "default"
 #  ; instrument_with = []
 #  }
-$ /usr/bin/ocamlc.opt -config > /tmp/dune_e2ebb2_output
-$ (cd _build/default && /usr/bin/ocamldep.opt -modules -impl src/interp.ml) > _build/default/src/.main.eobjs/dune__exe__Interp.impl.d
-> File "src/interp.ml", line 53, characters 0-0:
-> Error: Syntax error
-[2]
+$ /Users/piotrwdowiak/.opam/default/bin/ocamlc.opt -config > /var/folders/5y/9lh7bwp513z5hbly39b66d3h0000gn/T/dune_8203a0_output
